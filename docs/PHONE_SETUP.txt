@@ -1,0 +1,14 @@
+AICHA ON YOUR iPHONE  (one-time setup, ~10 min)
+
+Her brain stays on this laptop. The phone is a remote + screen. Laptop must be on and Aicha running.
+
+1. Install Tailscale (free) on the laptop AND the iPhone (App Store). Sign in with the SAME account on both.
+2. https://login.tailscale.com/admin/dns -> turn on MagicDNS and HTTPS Certificates.
+3. On the laptop, open PowerShell once and run:   tailscale serve --bg 8765
+4. Restart Aicha. She writes PHONE_LINK.txt in her folder.
+5. On the iPhone (Tailscale ON), open the link from PHONE_LINK.txt in SAFARI.
+   Share -> Add to Home Screen. Open Aicha from the new icon.
+   If it asks for an access code, tap the gear and paste the code from PHONE_LINK.txt.
+
+Keep the link private: anyone with it can control her. To change it, delete "remote_token" in config and restart.
+To turn the phone link off: set "remote": false in her config.

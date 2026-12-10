@@ -1,0 +1,32 @@
+# --- personal data: never commit ---
+config.json
+credentials.json
+token.json
+google_state.json
+PHONE_LINK.txt
+remote_vapid.pem
+push_subs.json
+aicha_memory.json
+aicha_mind.json
+aicha_mind_log.jsonl
+aicha_vectors.json
+aicha_history.json
+aicha_notes.txt
+aicha_about*.txt
+life.json
+reminders.json
+timetable.json
+timetable_meta.json
+files_index.json.gz
+files_digest.json
+auto_replies.log
+journal/
+memory_backup/
+*.log
+# --- downloaded models / voices ---
+voice/
+# --- python ---
+__pycache__/
+*.pyc
+*.bak
+publish.bat
