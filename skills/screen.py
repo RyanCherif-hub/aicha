@@ -59,7 +59,7 @@ def ocr_file(path):
     if not core.IS_WIN:
         return ""
     try:
-        return _ps(OCR_FILE.replace("__IMG__", path.replace("'", "''")), 40)[0]
+        return _ps(OCR_FILE.replace("__IMG__", core.ps_quote(path)), 40)[0]
     except Exception:  # noqa: BLE001
         return ""
 
@@ -161,7 +161,7 @@ def read_screen():
         return "", "not on Windows"
     path = os.path.join(tempfile.gettempdir(), f"aicha_screen_{dt.datetime.now():%H%M%S}.png")
     try:
-        text, err = _ps(OCR.replace("__PATH__", path.replace("'", "''")), 40)
+        text, err = _ps(OCR.replace("__PATH__", core.ps_quote(path)), 40)
     except Exception as e:  # noqa: BLE001
         text, err = "", str(e)
     finally:

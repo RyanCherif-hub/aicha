@@ -113,7 +113,7 @@ def recycle(path):
         return "I can only do that on Windows."
     kind = "Directory" if os.path.isdir(path) else "File"
     ps = ("Add-Type -AssemblyName Microsoft.VisualBasic; "
-          f"[Microsoft.VisualBasic.FileIO.FileSystem]::Delete{kind}('{path.replace(chr(39), chr(39) * 2)}', "
+          f"[Microsoft.VisualBasic.FileIO.FileSystem]::Delete{kind}('{core.ps_quote(path)}', "
           "'OnlyErrorDialogs', 'SendToRecycleBin')")
     r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
                        creationflags=getattr(core, "NO_WINDOW", 0))

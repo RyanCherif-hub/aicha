@@ -309,6 +309,12 @@ def clean_target(raw):
     return AR_NAMES.get(squash(t), t)
 
 
+def ps_quote(s):
+    """Make text safe inside a PowerShell single-quoted string. PowerShell also treats the curly quotes
+    \u2018 \u2019 \u201a \u201b as quote marks, so every one of them is doubled, not just the plain '."""
+    return "".join(c * 2 if c in "'\u2018\u2019\u201a\u201b" else c for c in str(s)).replace("\x00", "")
+
+
 def powershell(script, timeout=20):
     return subprocess.run(["powershell", "-NoProfile", "-Command", script],
                           capture_output=True, text=True, timeout=timeout)
@@ -899,10 +905,11 @@ class Mouth:
             self._mci(f"close {alias}")
 
     def _sapi(self, sentence, should_stop):
-        safe = sentence.replace("'", "''")
+        safe = ps_quote(sentence)
+        vc = re.sub(r"[^A-Za-z_-]", "", str(self.cfg["voice"])[:5])
         ps = ("Add-Type -AssemblyName System.Speech;"
               "$s=New-Object System.Speech.Synthesis.SpeechSynthesizer;"
-              "try{$s.SelectVoiceByHints('Female','NotSet',0,[cultureinfo]'" + self.cfg["voice"][:5] + "')}catch{};"
+              "try{$s.SelectVoiceByHints('Female','NotSet',0,[cultureinfo]'" + vc + "')}catch{};"
               f"$s.Rate=1;$s.Speak('{safe}')")
         try:
             p = subprocess.Popen(["powershell", "-NoProfile", "-Command", ps])
@@ -1831,7 +1838,7 @@ class Laptop:
         folder = os.path.join(HOME, "Pictures", "Aicha")
         os.makedirs(folder, exist_ok=True)
         path = os.path.join(folder, dt.datetime.now().strftime("screenshot_%Y%m%d_%H%M%S.png"))
-        safe = path.replace("'", "''")
+        safe = ps_quote(path)
         ps = ("Add-Type -AssemblyName System.Windows.Forms,System.Drawing;"
               "$b=[System.Windows.Forms.SystemInformation]::VirtualScreen;"
               "$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;"
