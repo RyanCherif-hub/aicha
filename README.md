@@ -112,6 +112,6 @@ That's how I see building now: the idea, the judgement and the persistence are t
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Copyright (c) 2026 Rayan Cherif. All rights reserved. The code is public to read and learn from, not to copy, host or resell. See [LICENSE](LICENSE).
 
 Concept, design and direction by **Rayan Cherif**. Code written with Claude.
